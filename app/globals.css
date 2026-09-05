@@ -6979,6 +6979,12 @@ button {
     right: 12px;
     bottom: auto;
     padding: 4px;
+    transition: opacity 0.8s ease;
+  }
+
+  .tm-undo-toast.tm-undo-toast-faded {
+    pointer-events: none;
+    opacity: 0;
   }
 
   .tm-undo-toast > span {
@@ -6988,6 +6994,12 @@ button {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 560px) and (prefers-reduced-motion: reduce) {
+  .tm-undo-toast {
+    transition: none;
   }
 }
 

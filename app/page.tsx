@@ -4701,6 +4701,8 @@ export default function Home() {
   const pendingViewFocus = useRef(false);
   const pendingQuickAddFocus = useRef(false);
   const [undoCount, setUndoCount] = useState(0);
+  const [undoToastVersion, setUndoToastVersion] = useState(0);
+  const [undoToastFaded, setUndoToastFaded] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [theme, setTheme] = useState<Theme>('dark');
@@ -4762,6 +4764,8 @@ export default function Home() {
     taskHistory.current.push(structuredClone(tasks));
     if (taskHistory.current.length > 50) taskHistory.current.shift();
     setUndoCount(taskHistory.current.length);
+    setUndoToastVersion((version) => version + 1);
+    setUndoToastFaded(false);
     setTasks(next);
   };
   const undoLastChange = () => {
@@ -4771,6 +4775,11 @@ export default function Home() {
     setTasks(previous);
     void taskRepository.replace(previous);
   };
+  useEffect(() => {
+    if (!undoCount) return;
+    const timer = window.setTimeout(() => setUndoToastFaded(true), 20_000);
+    return () => window.clearTimeout(timer);
+  }, [undoCount, undoToastVersion]);
   useEffect(() => {
     const handleUndoShortcut = (event: KeyboardEvent) => {
       if ((!event.metaKey && !event.ctrlKey) || event.key.toLowerCase() !== 'z')
@@ -5099,7 +5108,10 @@ export default function Home() {
         )}
       </div>
       {undoCount > 0 && (
-        <output className="tm-undo-toast" aria-live="polite">
+        <output
+          className={`tm-undo-toast${undoToastFaded ? ' tm-undo-toast-faded' : ''}`}
+          aria-live="polite"
+        >
           <span>Last task change</span>
           <button
             type="button"
