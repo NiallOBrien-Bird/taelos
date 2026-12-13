@@ -1,0 +1,246 @@
+/* Final composition layer. Kept separate so exploratory concept rules cannot
+   override the chosen spacing and hierarchy. */
+.auth-page.auth-ghost,
+.auth-page.auth-cipher,
+.auth-page.auth-signal,
+.auth-page:has(#auth-concept-ghost:checked),
+.auth-page:has(#auth-concept-cipher:checked),
+.auth-page:has(#auth-concept-signal:checked) {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.08fr) minmax(480px, 0.92fr);
+}
+
+.auth-story,
+.auth-page:has(#auth-concept-signal:checked) .auth-story,
+.auth-signal .auth-story {
+  position: relative;
+  inset: auto;
+  display: flex;
+  border-right: 1px solid var(--auth-line);
+}
+
+.auth-story::after {
+  display: none;
+}
+
+.auth-story-copy,
+.auth-page:has(#auth-concept-signal:checked) .auth-story-copy,
+.auth-signal .auth-story-copy {
+  width: min(520px, 100%);
+  margin: auto 0 36px;
+  padding: 0;
+  display: block;
+}
+
+.auth-story-foot,
+.auth-page:has(#auth-concept-signal:checked) .auth-story-foot,
+.auth-signal .auth-story-foot {
+  display: flex;
+}
+
+.auth-panel,
+.auth-page:has(#auth-concept-signal:checked) .auth-panel,
+.auth-signal .auth-panel {
+  position: relative;
+  z-index: auto;
+  background: var(--auth-panel);
+}
+
+.auth-card-shell,
+.auth-page:has(#auth-concept-signal:checked) .auth-card-shell,
+.auth-signal .auth-card-shell {
+  padding: 30px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.026);
+  box-shadow:
+    0 28px 74px rgba(0, 0, 0, 0.24),
+    inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.auth-story h1 {
+  font-size: clamp(46px, 5vw, 70px);
+  line-height: 0.94;
+}
+
+.auth-story-copy > p:not(.auth-kicker) {
+  max-width: 440px;
+  margin-top: 18px;
+}
+
+.auth-proof {
+  margin-top: 21px;
+}
+
+.auth-visual,
+.auth-page:has(#auth-concept-signal:checked) .auth-visual,
+.auth-signal .auth-visual {
+  top: 35%;
+  left: 50%;
+  width: min(29vw, 360px);
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+.auth-concept-switcher {
+  width: min(570px, calc(100% - 40px));
+}
+
+.auth-flow-line {
+  top: 11%;
+  bottom: 11%;
+  left: 50%;
+  opacity: 0.72;
+  transform: rotate(8deg);
+}
+
+.auth-flow-card {
+  width: 188px;
+  min-height: 58px;
+  padding: 11px 13px;
+  gap: 10px;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(3, 2, 11, 0.2);
+}
+
+.auth-flow-card svg {
+  width: 16px;
+}
+.auth-flow-card strong {
+  font-size: 10px;
+}
+.auth-flow-card small {
+  font-size: 7px;
+}
+.auth-flow-card-one {
+  top: 9%;
+  left: 7%;
+  transform: rotate(-2deg);
+}
+.auth-flow-card-two {
+  top: 39%;
+  right: 3%;
+  transform: rotate(2deg);
+}
+.auth-flow-card-three {
+  right: 14%;
+  bottom: 9%;
+  transform: rotate(-1deg);
+}
+
+.auth-star-art,
+.auth-wayfinder-art {
+  transform: none;
+}
+
+.auth-star-halo {
+  width: 76%;
+  height: 76%;
+  opacity: 0.72;
+}
+
+.auth-star-halo::before {
+  width: 60%;
+  height: 60%;
+}
+.auth-star-halo::after,
+.auth-star-node-five {
+  display: none;
+}
+
+.auth-star-line {
+  opacity: 0.62;
+  box-shadow: none;
+}
+
+.auth-star-node {
+  width: 8px;
+  height: 8px;
+  box-shadow:
+    0 0 0 5px rgba(var(--auth-accent-rgb), 0.04),
+    0 0 18px rgba(var(--auth-accent-rgb), 0.35);
+}
+
+.auth-star-node-two {
+  width: 11px;
+  height: 11px;
+}
+.auth-star-coordinate {
+  opacity: 0.65;
+}
+
+.auth-wayfinder-ring-one {
+  width: 78%;
+  height: 78%;
+  opacity: 0.55;
+}
+
+.auth-wayfinder-ring-two {
+  width: 42%;
+  height: 42%;
+  opacity: 0.62;
+}
+
+.auth-route-line {
+  height: 2px;
+  opacity: 0.72;
+  box-shadow: none;
+}
+
+.auth-route-point {
+  width: 11px;
+  height: 11px;
+  box-shadow:
+    0 0 0 6px rgba(var(--auth-accent-rgb), 0.045),
+    0 0 20px rgba(var(--auth-accent-rgb), 0.28);
+}
+
+.auth-route-point-mid {
+  width: 15px;
+  height: 15px;
+}
+.auth-wayfinder-north {
+  top: 8%;
+}
+.auth-wayfinder-bearing {
+  right: 10%;
+  bottom: 16%;
+}
+
+@media (max-width: 960px) {
+  .auth-visual,
+  .auth-page:has(#auth-concept-signal:checked) .auth-visual,
+  .auth-signal .auth-visual {
+    width: 320px;
+  }
+}
+
+@media (max-width: 760px) {
+  .auth-page.auth-ghost,
+  .auth-page.auth-cipher,
+  .auth-page.auth-signal,
+  .auth-page:has(#auth-concept-ghost:checked),
+  .auth-page:has(#auth-concept-cipher:checked),
+  .auth-page:has(#auth-concept-signal:checked) {
+    display: block;
+  }
+
+  .auth-story,
+  .auth-page:has(#auth-concept-signal:checked) .auth-story,
+  .auth-signal .auth-story {
+    display: none;
+  }
+
+  .auth-card-shell,
+  .auth-page:has(#auth-concept-signal:checked) .auth-card-shell,
+  .auth-signal .auth-card-shell {
+    padding: 27px;
+  }
+}
+
+@media (max-width: 430px) {
+  .auth-card-shell,
+  .auth-page:has(#auth-concept-signal:checked) .auth-card-shell,
+  .auth-signal .auth-card-shell {
+    padding: 22px 18px;
+  }
+}
